@@ -8,8 +8,8 @@ author: Tangjiaxuan
 description: this is meta description
 email: tangjiaxuan_zjg@outlook.com
 phone: +86 13921956726
-address: Suzhou, Jiangsu, China
-copyright: Copyright &copy; 2020 Designed by [Themefisher](https://themefisher.com) & Developed by [Getjekyllthemes](https://getjekyllthemes.com)
+address: Shanghai, China
+copyright: Copyright &copy; 2020 Designed by [Themefisher](https://themefisher.com)
 
 menu:
   - { name: About, link: "/about" }
@@ -88,9 +88,9 @@ work-process:
 skills-title: Skills
 skills:
   - { name: Computational Fluid Dynamics, color: "#fdb157", value: "60%" }
-  - { name: Finite Element, color: "#9473e6", value: "70%" }
-  - { name: C++/Python/Java/Matlab, color: "#bdecf6", value: "50%" }
-  - { name: Graphics, color: "#ffbcaa", value: "20%" }
+  - { name: Finite Element Analysis, color: "#9473e6", value: "70%" }
+  - { name: Scientific Computing, color: "#bdecf6", value: "50%" }
+  - { name: Computer Graphics, color: "#ffbcaa", value: "30%" }
 
 #-------------------------------
 # Exprerience Section
@@ -98,13 +98,13 @@ skills:
 experience-title: Experience
 experience:
   - {
-      name: Engineering Test Engineer Intern,
+      name: Mechatronics Intern,
       icon: "icon-1.png",
-      date: "March 2021 - Jun 2021",
+      date: "June 2020 - Sep 2020",
       organization: "Bosch",
     }
   - {
-      name: Gemetry Algorithms Engineer Intern,
+      name: Geometry Algorithms Intern,
       icon: "icon-2.png",
       date: "June 2021 - Sep 2021",
       organization: "Coohom",
@@ -122,7 +122,7 @@ experience:
 education-title: Education
 education:
   - {
-      name: Master in Aeronautical Engineer,
+      name: Master in Aeronautical Engineering,
       date: "2022",
       organization: "Imperial College London",
     }
@@ -130,16 +130,6 @@ education:
       name: Undergraduate in Aeronautical Engineering,
       date: "2021",
       organization: "Imperial College London",
-    }
-  - {
-      name: Senior Secondary Certificat,
-      date: "2018",
-      organization: "Ivy Experimental High School",
-    }
-  - {
-      name: Junior Secondary Certificat,
-      date: "2015",
-      organization: "Ivy Experimental High School",
     }
 
 #-------------------------------
