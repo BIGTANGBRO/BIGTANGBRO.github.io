@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Numerical Integration: Midpoint, Trapezium and Simpson Rules"
-title_zh: "数值积分：中点法、梯形法与 Simpson 法"
 date: 2020-02-09 15:05:55 +0700
 author: Jiaxuan Tang
 tags:

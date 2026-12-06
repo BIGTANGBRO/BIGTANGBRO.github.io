@@ -122,32 +122,6 @@
   }
 }
 
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: $font-mono;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-
-  a,
-  span {
-    color: $muted;
-  }
-
-  a:hover {
-    color: $ink;
-  }
-
-  .is-active {
-    color: $ink;
-  }
-
-  .lang-sep {
-    color: $line-strong;
-  }
-}
-
 .nav-toggle {
   display: none;
   position: relative;

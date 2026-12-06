@@ -3,17 +3,13 @@ layout: default
 ---
 
 {% assign s = site.data.settings %}
-{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
 {% assign ui = s.ui %}
-{% if page.lang == "zh" %}{% assign blog_url = "/zh/blog/" %}{% else %}{% assign blog_url = "/blog/" %}{% endif %}
+{% assign blog_url = "/blog/" %}
 
 <article class="post">
   <header class="post-head">
     <div class="container-narrow">
       <h1 class="post-title">{{ page.title }}</h1>
-      {% if page.title_zh %}
-      <p class="post-subtitle">{{ page.title_zh }}</p>
-      {% endif %}
       <div class="post-meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: ui.date_format }}</time>
         {% if page.tags.size > 0 %}
@@ -49,13 +45,11 @@ layout: default
     <p class="section-label">{{ ui.keep_reading }}</p>
     <div class="post-list">
       {% for post in related limit: 3 %}
-        {% assign post_title = post.title %}
-        {% if page.lang == "zh" and post.title_zh %}{% assign post_title = post.title_zh %}{% endif %}
-        {% assign post_excerpt = post.description | default: post.excerpt %}
+        {% assign post_excerpt = post.excerpt %}
       <a class="post-row" href="{{ post.url | relative_url }}">
         <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: ui.date_format }}</time>
         <div>
-          <h3 class="post-row-title">{{ post_title }}</h3>
+          <h3 class="post-row-title">{{ post.title }}</h3>
           <p class="post-row-excerpt">{{ post_excerpt | strip_html | normalize_whitespace | truncate: 120 }}</p>
         </div>
         <span class="post-row-arrow" aria-hidden="true">→</span>

@@ -1,5 +1,4 @@
 {% assign s = site.data.settings %}
-{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
 {% assign ui = s.ui %}
 <header class="site-header">
   <div class="container header-inner">
@@ -16,18 +15,6 @@
           <a href="{{ link.link | relative_url }}"{% if is_active %} class="is-active" aria-current="page"{% endif %}>{{ link.name }}</a>
         {% endfor %}
       </nav>
-
-      <div class="lang-switch" aria-label="Language">
-        {% if page.lang == "zh" %}
-          <a href="{{ page.alt_url | default: '/' | relative_url }}" hreflang="en" lang="en">EN</a>
-          <span class="lang-sep" aria-hidden="true">/</span>
-          <span class="is-active" aria-current="true">中文</span>
-        {% else %}
-          <span class="is-active" aria-current="true">EN</span>
-          <span class="lang-sep" aria-hidden="true">/</span>
-          <a href="{{ page.alt_url | default: '/zh/' | relative_url }}" hreflang="zh" lang="zh">中文</a>
-        {% endif %}
-      </div>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
         <span></span>

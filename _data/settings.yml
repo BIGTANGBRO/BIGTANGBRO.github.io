@@ -22,7 +22,6 @@ menu:
 # Interface strings
 
 ui:
-  lang_switch_other: 中文
   home_aria: Home
   hero_about: About me
   hero_blog: Read the blog

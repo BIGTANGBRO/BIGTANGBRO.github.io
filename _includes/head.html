@@ -2,7 +2,6 @@
   <meta charset="utf-8">
 
   {% assign s = site.data.settings %}
-  {% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
 
   {% if page.title %}
     {% assign meta_title = page.title | append: " | " | append: s.author %}
@@ -19,9 +18,6 @@
   <meta name="description" content="{{ meta_description }}">
   <meta name="author" content="{{ s.author }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  {% if page.alt_url %}
-  <link rel="alternate" hreflang="{% if page.lang == 'zh' %}en{% else %}zh{% endif %}" href="{{ page.alt_url | absolute_url }}">
-  {% endif %}
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -29,7 +25,7 @@
   <meta property="og:title" content="{{ meta_title }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:locale" content="{% if page.lang == 'zh' %}zh_CN{% else %}en_US{% endif %}">
+  <meta property="og:locale" content="en_US">
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ meta_title }}">

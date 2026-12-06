@@ -1,9 +1,7 @@
 ---
 layout: about
-lang: en
 title: About Me
 label: About
-alt_url: /zh/about/
 description: Senior Simulation Engineer working on simulation platforms, CFD/FEA solvers, geometry algorithms, and AI for engineering.
 author: Jiaxuan Tang
 image: assets/images/about/author.jpg

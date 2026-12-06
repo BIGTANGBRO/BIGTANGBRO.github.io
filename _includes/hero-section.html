@@ -1,8 +1,7 @@
 {% assign s = site.data.settings %}
-{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
 {% assign ui = s.ui %}
 {% assign hero = s.hero %}
-{% if page.lang == "zh" %}{% assign blog_url = "/zh/blog/" %}{% else %}{% assign blog_url = "/blog/" %}{% endif %}
+{% assign blog_url = "/blog/" %}
 <section class="hero">
   <div class="container">
     <div class="hero-inner">

@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Greedy Algorithms: Building the Largest Number"
-title_zh: "贪心算法：拼接最大数"
 date: 2020-02-20 15:05:55 +0700
 author: Jiaxuan Tang
 tags:

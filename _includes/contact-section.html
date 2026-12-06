@@ -1,7 +1,6 @@
 {% assign s = site.data.settings %}
-{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
 {% assign ui = s.ui %}
-{% if page.lang == "zh" %}{% assign contact_url = "/zh/contact/" %}{% else %}{% assign contact_url = "/contact/" %}{% endif %}
+{% assign contact_url = "/contact/" %}
 <section class="section-tight">
   <div class="container">
     <div class="cta">
