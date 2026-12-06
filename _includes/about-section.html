@@ -1,12 +1,32 @@
-<!-- about -->
+{% assign settings = site.data.settings %}
 <section class="section">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 mx-auto text-center">
-        <p class="font-secondary paragraph-lg text-dark">{{ site.data.settings.blurb }}</p>
-        <a href="{{ site.data.settings.blurb-btn-link }}" class="btn btn-transparent">{{ site.data.settings.blurb-btn-name }}</a>
-      </div>
+  <div class="container split">
+    <div>
+      <p class="section-label">About</p>
+      <h2 class="section-title">What I work on</h2>
+      <p>{{ settings.blurb }}</p>
+      <a class="link-arrow" href="{{ settings.blurb-btn-link | relative_url }}">More about me <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <div>
+      <dl class="facts">
+        <div class="fact">
+          <dt>Role</dt>
+          <dd>{{ settings.tagline }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Location</dt>
+          <dd>{{ settings.address }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Education</dt>
+          <dd>Imperial College London</dd>
+        </div>
+        <div class="fact">
+          <dt>Email</dt>
+          <dd><a href="mailto:{{ settings.email }}">Get in touch</a></dd>
+        </div>
+      </dl>
     </div>
   </div>
 </section>
-<!-- /about -->

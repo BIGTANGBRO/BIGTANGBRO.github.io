@@ -1,292 +1,96 @@
 ---
 #-------------------------------
-# General Site Settings
+# General site settings
 
-title: Personal Website
-logo:
-author: Tangjiaxuan
-description: this is meta description
+title: Jiaxuan Tang
+author: Jiaxuan Tang
+tagline: Simulation & Algorithms Engineer
+description: Jiaxuan Tang — simulation and algorithms engineer working on computational fluid dynamics, finite element analysis, and physics-based computer graphics.
 email: tangjiaxuan_zjg@outlook.com
 phone: +86 13921956726
 address: Shanghai, China
-copyright: Copyright &copy; 2020 Designed by [Themefisher](https://themefisher.com)
 
 menu:
-  - { name: About, link: "/about" }
-  - { name: Blogs, link: "/blog" }
-#  - { name: Portfolio, link: "/portfolio" }
-  - { name: Contact, link: "/contact" }
+  - { name: About, link: "/about/" }
+  - { name: Blog, link: "/blog/" }
+  - { name: Contact, link: "/contact/" }
 
 #-------------------------------
-# Google Analytics Section
+# Analytics / comments (disabled)
 
-# Analytics helps you understand who visits your website.
-# Learn more at: http://support.google.com/analytics/answer/1008065
-
-# NOTE: If you want to use Google Analytics for basic web tracking: Just uncomment and enter your UA-Code here.
-
-google-analytics: # UA-XXXXXX-X
+google-analytics:
+disqus-identifier:
 
 #-------------------------------
-# Comment Section (Disqus)
-
-disqus-identifier: # Add your shortname for Disqus Comment. For example mr-brown
-
-#-------------------------------
-# Hero Section
+# Home hero
 
 hero:
-  hero-title: Hi! I’m <br> Jiaxuan Tang <br> Simulation/Algorithms Engineer
-
-social:
-  - { icon: "ti-facebook", link: "#" }
-  - { icon: "ti-instagram", link: "#" }
-  - { icon: "ti-dribbble", link: "#" }
-  - { icon: "ti-twitter", link: "#" }
-
-#-------------------------------
-# About (Section and Page)
-
-# About Section
-blurb: Welcome to my personal website. My name is Jiaxuan Tang and currently work as a simulation algorithms engineer. I completed my undergraduate and graduate course in July 2022 at Imperial College London. <br> My interest lies on computer-aided engineering, simulations incluing finite element and computational fluid dynamics, and also computer graphics especially physics simulation and computational geometry.
-
-
-blurb-btn-link: "/about"
-blurb-btn-name: See my CV and more
-
-# About Page
-
-# Resume Section
-work-process:
-  - title: "CV in Chinese"
-    icon: "assets/images/icons/plan.png"
-    link: "assets/CVs/CV_CN.pdf"
-    #content: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-
-  - title: "CV in English"
-    icon: "assets/images/icons/design.png"
-    link: "assets/CVs/CV_EN_2.pdf"
-    #content: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-
-# My Team Section
-#team:
-#  - title: "Jack Schenziwe"
-#    image: "assets/images/team/member-1.png"
-#    designation: "Project Manager"
-#
-#  - title: "Julias Carlie"
-#    image: "assets/images/team/member-2.png"
-#    designation: "Web Developer"
-#
-#  - title: "John Doe"
-#    image: "assets/images/team/member-3.png"
-#    designation: "Designer"
+  eyebrow: "Jiaxuan Tang · Shanghai, China"
+  title: Simulation and algorithms engineer.
+  lead: I work on computational fluid dynamics, finite element analysis, and physics-based computer graphics — turning physical behaviour into software that is easier to reason about.
+  focus:
+    - { name: Computational fluid dynamics, note: Solvers and numerical methods }
+    - { name: Finite element analysis, note: Structural simulation }
+    - { name: Physics-based graphics, note: Simulation and computational geometry }
 
 #-------------------------------
-# Skills Section
+# About
 
-skills-title: Skills
-skills:
-  - { name: Computational Fluid Dynamics, color: "#fdb157", value: "60%" }
-  - { name: Finite Element Analysis, color: "#9473e6", value: "70%" }
-  - { name: Scientific Computing, color: "#bdecf6", value: "50%" }
-  - { name: Computer Graphics, color: "#ffbcaa", value: "30%" }
+blurb: I am a simulation algorithms engineer based in Shanghai. I studied aeronautical engineering at Imperial College London, and my interests span computer-aided engineering, CFD, finite element analysis, and the simulation of physical systems in computer graphics.
+blurb-btn-link: "/about/"
+blurb-btn-name: "More about me"
+
+# Social links (uncomment and fill in real URLs)
+# social:
+#   - { name: GitHub, link: "https://github.com/your-name" }
+#   - { name: LinkedIn, link: "https://www.linkedin.com/in/your-name" }
 
 #-------------------------------
-# Exprerience Section
+# CV downloads (about page)
+
+cv:
+  - { title: "CV (English)", link: "assets/CVs/CV_EN_2.pdf" }
+  - { title: "CV (中文)", link: "assets/CVs/CV_CN.pdf" }
+
+#-------------------------------
+# Experience
 
 experience-title: Experience
 experience:
   - {
-      name: Mechatronics Intern,
-      icon: "icon-1.png",
-      date: "June 2020 - Sep 2020",
-      organization: "Bosch",
+      name: Simulation Algorithms Engineer,
+      date: "Sep 2022 — Present",
+      organization: Huawei,
     }
   - {
       name: Geometry Algorithms Intern,
-      icon: "icon-2.png",
-      date: "June 2021 - Sep 2021",
-      organization: "Coohom",
+      date: "Jun 2021 — Sep 2021",
+      organization: Coohom,
     }
   - {
-      name: Simulation Algorithms Engineer,
-      icon: "icon-3.png",
-      date: "Sep 2022 - Present",
-      organization: "Huawei",
+      name: Mechatronics Intern,
+      date: "Jun 2020 — Sep 2020",
+      organization: Bosch,
     }
 
 #-------------------------------
-# Education Section
+# Education
 
 education-title: Education
 education:
   - {
       name: Master in Aeronautical Engineering,
-      date: "2022",
-      organization: "Imperial College London",
+      date: "2018 — 2022",
+      organization: Imperial College London,
     }
   - {
       name: Undergraduate in Aeronautical Engineering,
-      date: "2021",
-      organization: "Imperial College London",
+      date: "2018 — 2021",
+      organization: Imperial College London,
     }
 
 #-------------------------------
-# Services Section
+# Contact
 
-#services-title: Services
-#services:
-#  - {
-#      name: UI Design,
-#      icon: ti-palette,
-#      description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-#      active: ,# Add true to select section
-#    }
-#  - {
-#      name: UX Design,
-#      icon: ti-vector,
-#      description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-#      active: true, # Add true to select section
-#    }
-#  - {
-#      name: Interaction Design,
-#      icon: ti-panel,
-#      description: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-#      active: ,# Add true to select section
-#    }
-
-#-------------------------------
-# Portfolio (Section and Page)
-
-# Portfolio Home Section
-#portfolio-home-items:
-#  - image: "assets/images/portfolio/item-1.png"
-#    url: "#"
-#
-#  - image: "assets/images/portfolio/item-2.png"
-#    url: "#"
-#
-#  - image: "assets/images/portfolio/item-3.png"
-#    url: "#"
-#
-#  - image: "assets/images/portfolio/item-4.png"
-#    url: "#"
-#
-#  - image: "assets/images/portfolio/item-5.png"
-#    url: "#"
-
-# Portfolio Page
-#portfolio-label:
-#  - { title: "UI/UX Design", type: "design" }
-#  - { title: "BRANDING", type: "branding" }
-#  - { title: "ILLUSTRATION", type: "illustration" }
-
-#portfolio-items:
-#  - image: "assets/images/portfolio/item-1.png"
-#    url: "#"
-#    portfolio-type:
-#      - type: "design"
-#      - type: "illustration"
-#
-#  - image: "assets/images/portfolio/item-2.png"
-#    url: "#"
-#    portfolio-type:
-#      - type: "branding"
-#
-#  - image: "assets/images/portfolio/item-3.png"
-#    url: "#"
-#    portfolio-type:
-#      - type: "illustration"
-#
-#  - image: "assets/images/portfolio/item-6.png"
-#    url: "#"
-#    portfolio-type:
-#      - type: "design"
-#      - type: "branding"
-#
-#  - image: "assets/images/portfolio/item-8.png"
-#    url: "#"
-#    portfolio-type:
-#      - type: "illustration"
-#
-#  - image: "assets/images/portfolio/item-5.png"
-#    url: "#"
-#    portfolio-type:
-#      - type: "design"
-#
-#  - image: "assets/images/portfolio/item-1.png"
-#    url: "#"
-#    portfolio-type:
-#      - type: "branding"
-#
-#  - image: "assets/images/portfolio/item-3.png"
-#    url: "#"
-#    portfolio-type:
-#      - type: "design"
-#      - type: "illustration"
-#      - type: "branding"
-#
-#  - image: "assets/images/portfolio/item-7.png"
-#    url: "#"
-#    portfolio-type:
-#      - type: "illustration"
-
-#-------------------------------
-# Testimonials Section
-
-#testimonial-items:
-#  - name: "Jesica Gomez"
-#    image: "assets/images/testimonial/client-1.png"
-#    designation: "CEO, Funder"
-#    content: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, <strong>quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</strong> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-#
-#  - name: "Jesica Gomez"
-#    image: "assets/images/testimonial/client-1.png"
-#    designation: "CEO, Funder"
-#    content: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, <strong>quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</strong> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-#
-#  - name: "Jesica Gomez"
-#    image: "assets/images/testimonial/client-1.png"
-#    designation: "CEO, Funder"
-#    content: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, <strong>quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</strong> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-
-#-------------------------------
-# Client Slider Section
-
-#client-slider-items:
-#  - logo: "assets/images/clients-logo/client-logo-1.png"
-#    url: "#"
-#
-#  - logo: "assets/images/clients-logo/client-logo-2.png"
-#    url: "#"
-#
-#  - logo: "assets/images/clients-logo/client-logo-3.png"
-#    url: "#"
-#
-#  - logo: "assets/images/clients-logo/client-logo-4.png"
-#    url: "#"
-#
-#  - logo: "assets/images/clients-logo/client-logo-5.png"
-#    url: "#"
-#
-#  - logo: "assets/images/clients-logo/client-logo-1.png"
-#    url: "#"
-#
-#  - logo: "assets/images/clients-logo/client-logo-2.png"
-#    url: "#"
-#
-#  - logo: "assets/images/clients-logo/client-logo-3.png"
-#    url: "#"
-#
-#  - logo: "assets/images/clients-logo/client-logo-4.png"
-#    url: "#"
-#
-#  - logo: "assets/images/clients-logo/client-logo-5.png"
-#    url: "#"
-
-#-------------------------------
-# Contact Section
-
-contact-title: Contact Info
-contact-email: tangjiaxuan_zjg@outlook.com
+contact-title: Contact
+contact-note: Email is the quickest way to reach me. I usually reply within a couple of days.

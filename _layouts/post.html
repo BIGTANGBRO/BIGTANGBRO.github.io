@@ -1,55 +1,56 @@
 ---
 layout: default
 ---
-<!-- page title -->
-<section class="page-title bg-primary position-relative">
-  <div class="container">
-    <div class="row">
-      <div class="col-12 text-center">
-        <h1 class="text-white font-tertiary">Blogs</h1>
+
+<article class="post">
+  <header class="post-head">
+    <div class="container-narrow">
+      <h1 class="post-title">{{ page.title }}</h1>
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+        {% if page.tags.size > 0 %}
+        <span class="post-timing">{{ page.tags | join: " · " }}</span>
+        {% endif %}
       </div>
     </div>
-  </div>
-  <!-- background shapes -->
-  <img src="{{ site.baseurl }}/assets/images/illustrations/page-title.png" alt="illustrations" class="bg-shape-1 w-100">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/leaf-pink-round.png" alt="illustrations" class="bg-shape-2">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/dots-cyan.png" alt="illustrations" class="bg-shape-3">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/leaf-orange.png" alt="illustrations" class="bg-shape-4">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/leaf-yellow.png" alt="illustrations" class="bg-shape-5">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/dots-group-cyan.png" alt="illustrations" class="bg-shape-6">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/leaf-cyan-lg.png" alt="illustrations" class="bg-shape-7">
-</section>
-<!-- /page title -->
+  </header>
 
-<section class="section">
+  {% if page.image %}
   <div class="container">
-    <div class="row">
-      <div class="col-lg-12">
-        <h3 class="font-tertiary mb-5">{{ page.title | escape }}</h3>
-        <p class="font-secondary">Published on {{ page.date | date: '%b %d, %Y' }} by <span class="text-primary">{{ page.author }}</span
-            class="text-primary"> on {% for tag in page.tags %}<span>{{ tag }} </span>{% endfor %}</p>
-        <div class="content">
-          <img src="{{page.image | relative_url }}" class="img-fluid rounded float-left mr-5 mb-4" alt="{{page.title}}">
-          {{ content }}
+    <img class="post-cover" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+  </div>
+  {% endif %}
+
+  <div class="container-narrow post-body">
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+
+  <div class="container-narrow">
+    <div class="post-foot">
+      <a class="back-link" href="{{ '/blog/' | relative_url }}">← All posts</a>
+    </div>
+  </div>
+</article>
+
+{% assign related = site.posts | where_exp: "post", "post.url != page.url" %}
+{% if related.size > 0 %}
+<section class="section">
+  <div class="container-narrow">
+    <p class="section-label">Keep reading</p>
+    <div class="post-list">
+      {% for post in related limit: 3 %}
+      <a class="post-row" href="{{ post.url | relative_url }}">
+        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <div>
+          <h3 class="post-row-title">{{ post.title }}</h3>
+          <p class="post-row-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 120 }}</p>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-{% if site.data.settings.disqus-identifier %} {% include disqus-comments.html %} {% endif %}
-
-<!-- blog -->
-<section class="section">
-  <div class="container">
-    <div class="row">
-      <div class="col-12 text-center">
-        <h2 class="section-title">Similar Stories</h2>
-      </div>
-      {% for post in site.posts offset:0 limit:3 %}
-      {% include post.html %}
+        <span class="post-row-arrow" aria-hidden="true">→</span>
+      </a>
       {% endfor %}
     </div>
   </div>
 </section>
-<!-- /blog -->
+{% endif %}

@@ -1,4 +1,55 @@
 ---
 layout: page
-title: Contacts
+title: Contact
+label: Contact
 ---
+
+{% assign settings = site.data.settings %}
+
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <dl class="contact-info">
+        <div class="contact-info-row">
+          <dt>Email</dt>
+          <dd><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></dd>
+        </div>
+        <div class="contact-info-row">
+          <dt>Phone / WeChat</dt>
+          <dd>{{ settings.phone }}</dd>
+        </div>
+        <div class="contact-info-row">
+          <dt>Location</dt>
+          <dd>{{ settings.address }}</dd>
+        </div>
+      </dl>
+      <p class="form-note">{{ settings.contact-note }}</p>
+    </div>
+
+    <div class="form-card">
+      <form action="https://formspree.io/f/xqkjwvvj" method="POST">
+        <input type="hidden" name="_subject" value="Message from personal website">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display: none">
+
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input class="input" type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea class="textarea" id="message" name="message" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="form-note">This form is delivered by Formspree. You can also email me directly.</p>
+      </form>
+    </div>
+  </div>
+</section>

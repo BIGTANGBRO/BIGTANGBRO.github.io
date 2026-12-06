@@ -1,57 +1,55 @@
 ---
 layout: default
 ---
-<!-- page title -->
-<section class="page-title-alt bg-primary position-relative">
+
+{% assign settings = site.data.settings %}
+
+<header class="page-head">
   <div class="container">
-    <div class="row">
-      <div class="col-12">
-        <h1 class="text-white font-tertiary">{{ page.title }}</h1>
-      </div>
-    </div>
+    <p class="section-label">About</p>
+    <h1>{{ page.title }}</h1>
+    <p>{{ settings.tagline }} · {{ settings.address }}</p>
   </div>
-  <!-- background shapes -->
-  <img src="{{ site.baseurl }}/assets/images/illustrations/leaf-bg-top.png" alt="illustrations" class="bg-shape-1 w-100">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/dots-group-sm.png" alt="illustrations" class="bg-shape-2">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/leaf-yellow.png" alt="illustrations" class="bg-shape-3">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/leaf-orange.png" alt="illustrations" class="bg-shape-4">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/dots-group-cyan.png" alt="illustrations" class="bg-shape-5">
-  <img src="{{ site.baseurl }}/assets/images/illustrations/leaf-cyan-lg.png" alt="illustrations" class="bg-shape-6">
-</section>
-<!-- /page title -->
+</header>
 
-<!-- about -->
-<section class="section pt-5">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-8">
-        {{ content }}
-      </div>
-      <div class="col-md-4 text-center drag-lg-top">
-        <div class="shadow-down mb-4">
-          <img src="{{ site.baseurl }}/{{ page.image }}" alt="{{ page.author }}" class="img-fluid w-100 rounded-lg border-thick border-white">
-        </div>
-        <!--<img src="{{ site.baseurl }}/{{ page.signature }}" alt="signature" class="img-fluid">-->
-        <h4>{{ page.author }}</h4>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- /about -->
-
-{% include work-process-section.html %}
-
-{% include team-section.html %}
- 
-<!--
 <section class="section">
-  <div class="container">
-    <div class="row">
-      <div class="col-12 text-center">
-        <h2 class="section-title">My Clients</h2>
-      </div>
+  <div class="container split">
+    <div class="prose">
+      {{ content }}
     </div>
-    {% include client-slider.html %}
+
+    <aside>
+      {% if page.image %}
+      <img class="portrait" src="{{ page.image | relative_url }}" alt="{{ page.author }}" width="800" height="1066">
+      {% endif %}
+      <p class="aside-name">{{ page.author }}</p>
+
+      <dl class="facts">
+        <div class="fact">
+          <dt>Role</dt>
+          <dd>{{ settings.tagline }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Location</dt>
+          <dd>{{ settings.address }}</dd>
+        </div>
+        <div class="fact">
+          <dt>Email</dt>
+          <dd><a href="mailto:{{ settings.email }}">Send an email</a></dd>
+        </div>
+      </dl>
+
+      {% if settings.cv %}
+      <div class="cv-links">
+        {% for cv in settings.cv %}
+        <a class="btn btn-ghost" href="{{ cv.link | relative_url }}" target="_blank" rel="noopener">{{ cv.title }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </aside>
   </div>
 </section>
--->
+
+{% include experience-section.html %}
+
+{% include education-section.html %}

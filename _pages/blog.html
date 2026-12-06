@@ -1,20 +1,27 @@
 ---
 layout: page
-title: Blogs
+title: Blog
+label: Writing
+description: Notes on numerical methods, simulation, algorithms, and computer graphics.
 ---
-<!-- blog -->
+
 <section class="section">
   <div class="container">
-    <div class="row">
+    {% if site.posts.size > 0 %}
+    <div class="post-list">
       {% for post in site.posts %}
-      {% include post.html %}
+      <a class="post-row" href="{{ post.url | relative_url }}">
+        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <div>
+          <h2 class="post-row-title">{{ post.title }}</h2>
+          <p class="post-row-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 160 }}</p>
+        </div>
+        <span class="post-row-arrow" aria-hidden="true">→</span>
+      </a>
       {% endfor %}
     </div>
+    {% else %}
+    <p>No posts yet.</p>
+    {% endif %}
   </div>
 </section>
-<!-- /blog -->
-
-<!-- clients -->
-<section class="section bg-light">
-</section>
-<!-- /clients -->

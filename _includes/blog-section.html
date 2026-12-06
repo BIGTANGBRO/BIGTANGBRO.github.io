@@ -1,14 +1,26 @@
-<!-- blog -->
+{% if site.posts.size > 0 %}
 <section class="section">
   <div class="container">
-    <div class="row">
-      <div class="col-12 text-center">
-        <h2 class="section-title">Blogs</h2>
+    <div class="section-head">
+      <div>
+        <p class="section-label">Writing</p>
+        <h2 class="section-title">Recent posts</h2>
       </div>
-      {% for post in site.posts offset:0 limit:3 %}
-      {% include post.html %}
+      <a class="section-link" href="{{ '/blog/' | relative_url }}">All posts →</a>
+    </div>
+
+    <div class="post-list">
+      {% for post in site.posts limit: 3 %}
+      <a class="post-row" href="{{ post.url | relative_url }}">
+        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <div>
+          <h3 class="post-row-title">{{ post.title }}</h3>
+          <p class="post-row-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 140 }}</p>
+        </div>
+        <span class="post-row-arrow" aria-hidden="true">→</span>
+      </a>
       {% endfor %}
     </div>
   </div>
 </section>
-<!-- /blog -->
+{% endif %}

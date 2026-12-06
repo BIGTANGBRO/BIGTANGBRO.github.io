@@ -1,33 +1,63 @@
 <head>
   <meta charset="utf-8">
-  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.data.settings.title }}{% endif %}</title>
+
+  {% assign settings = site.data.settings %}
+  {% if page.title %}
+    {% assign meta_title = page.title | append: " | " | append: settings.author %}
+  {% else %}
+    {% assign meta_title = settings.author | append: " — " | append: settings.tagline %}
+  {% endif %}
+  {% assign meta_description = page.description | default: page.excerpt | default: settings.description %}
+  {% assign meta_description = meta_description | strip_html | strip_newlines | truncate: 160 %}
+
+  <title>{{ meta_title }}</title>
 
   <!-- mobile responsive meta -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="{%if page.description%}{{page.description}}{%else%}{{site.data.settings.description}}{%endif%}">
-  
-  <!-- theme meta -->
-  <meta name="theme-name" content="kross-jekyll" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="author" content="{{ settings.author }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
 
-    
-  {% if site.author %}
-  <meta name="author" content="{{ . }}">
-  {% endif %}
-  
-  <!-- ** Plugins Needed for the Project ** -->
-  {% for css in site.data.plugins.css %}
-  <link rel="stylesheet" href="{{ css | relative_url }}">
-  {% endfor %}
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ settings.author }}">
+  <meta property="og:title" content="{{ meta_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ meta_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  {% if page.image %}<meta name="twitter:image" content="{{ page.image | absolute_url }}">{% endif %}
 
-  <!-- Main Stylesheet -->
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
   <link href="{{ '/assets/scss/style.css' | relative_url }}" rel="stylesheet">
 
-  <!--Favicon-->
-  <link rel="shortcut icon" href="{{ '/assets/images/favicon.jpg' | relative_url }} " type="image/x-icon">
-  <link rel="icon" href="{{ '/assets/images/favicon.jpg' | relative_url }} " type="image/x-icon">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/images/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+
+  <!-- structured data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ settings.author | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "jobTitle": {{ settings.tagline | jsonify }},
+      "email": {{ settings.email | jsonify }},
+      "address": {{ settings.address | jsonify }},
+      "alumniOf": "Imperial College London"
+    }
+  </script>
 
   <!-- google analytics -->
-  {% if site.data.settings.google-analytics %}
+  {% if settings.google-analytics %}
     {% include google-analytics.html %}
   {% endif %}
 
