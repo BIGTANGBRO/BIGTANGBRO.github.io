@@ -4,8 +4,8 @@
 
 title: Jiaxuan Tang
 author: Jiaxuan Tang
-tagline: Senior AI Simulation Engineer
-description: Jiaxuan Tang — Senior AI Simulation Engineer working on simulation platforms, CFD/FEA solvers, geometry algorithms, and AI for engineering.
+tagline: Senior Simulation Engineer
+description: Jiaxuan Tang — Senior Simulation Engineer working on simulation platforms, CFD/FEA solvers, geometry algorithms, and AI for engineering.
 email: tangjiaxuan_zjg@outlook.com
 phone: +86 13921956726
 address: Shanghai, China
@@ -28,7 +28,7 @@ disqus-identifier:
 hero:
   eyebrow: "Jiaxuan Tang · Shanghai, China"
   title: Simulation, algorithms, and AI.
-  lead: I build simulation platforms, solvers, and geometry algorithms — and use AI to make engineering workflows faster. Currently a Senior AI Simulation Engineer at AAC Technologies.
+  lead: I build simulation platforms, solvers, and geometry algorithms — and use AI to make engineering workflows faster. Currently a Senior Simulation Engineer at Huawei.
   focus:
     - { name: Simulation & solvers, note: "CFD, FEA, LBM, GPU" }
     - { name: Geometry & meshing, note: "Voxel meshing, surface reconstruction" }
@@ -37,7 +37,7 @@ hero:
 #-------------------------------
 # About
 
-blurb: I am a Senior AI Simulation Engineer at AAC Technologies, previously at Huawei. My work spans simulation platforms, CFD and FEA solvers, geometry and mesh algorithms, and AI surrogates for engineering — from GPU optical solvers and folding simulations to LLM-driven CAD automation.
+blurb: I am a Senior Simulation Engineer at Huawei. My work spans simulation platforms, CFD and FEA solvers, geometry and mesh algorithms, and AI surrogates for engineering — from GPU optical solvers and folding simulations to LLM-driven CAD automation.
 blurb-btn-link: "/about/"
 blurb-btn-name: "More about me"
 
@@ -58,14 +58,8 @@ cv:
 
 experience-title: Experience
 experience:
-  - name: Senior AI Simulation Engineer
-    date: "Nov 2026 — Present"
-    organization: AAC Technologies · Shanghai
-    summary: >-
-      Leading a cross-product simulation automation platform that couples computation, optimization and post-processing. Building Inventor automation with MCP and reusable skills, cutting assembly-modelling effort by more than 80%.
-
   - name: Senior Simulation Engineer
-    date: "Sep 2022 — Oct 2026"
+    date: "Sep 2022 — Present"
     organization: Huawei Technologies · Shanghai
     summary: >-
       Led the terminal simulation optimization platform and the AI+CAE build-out, including a GPU optical solver, folding simulation, Bayesian optimization, and a graph-based bending surrogate with under 4% error.
