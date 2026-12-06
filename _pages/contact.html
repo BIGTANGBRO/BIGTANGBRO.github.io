@@ -1,29 +1,32 @@
 ---
 layout: page
+lang: en
 title: Contact
-label: Contact
+label: Get in touch
+alt_url: /zh/contact/
 ---
 
-{% assign settings = site.data.settings %}
+{% assign s = site.data.settings %}
+{% assign ui = s.ui %}
 
 <section class="section">
   <div class="container contact-grid">
     <div>
       <dl class="contact-info">
         <div class="contact-info-row">
-          <dt>Email</dt>
-          <dd><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></dd>
+          <dt>{{ ui.contact_email }}</dt>
+          <dd><a href="mailto:{{ s.email }}">{{ s.email }}</a></dd>
         </div>
         <div class="contact-info-row">
-          <dt>Phone / WeChat</dt>
-          <dd>{{ settings.phone }}</dd>
+          <dt>{{ ui.contact_phone }}</dt>
+          <dd>{{ s.phone }}</dd>
         </div>
         <div class="contact-info-row">
-          <dt>Location</dt>
-          <dd>{{ settings.address }}</dd>
+          <dt>{{ ui.contact_location }}</dt>
+          <dd>{{ s.address }}</dd>
         </div>
       </dl>
-      <p class="form-note">{{ settings.contact-note }}</p>
+      <p class="form-note">{{ s.contact-note }}</p>
     </div>
 
     <div class="form-card">
@@ -33,22 +36,22 @@ label: Contact
 
         <div class="form-row">
           <div class="field">
-            <label for="name">Name</label>
+            <label for="name">{{ ui.form_name }}</label>
             <input class="input" type="text" id="name" name="name" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="email">Email</label>
+            <label for="email">{{ ui.form_email }}</label>
             <input class="input" type="email" id="email" name="email" autocomplete="email" required>
           </div>
         </div>
 
         <div class="field">
-          <label for="message">Message</label>
+          <label for="message">{{ ui.form_message }}</label>
           <textarea class="textarea" id="message" name="message" required></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary">Send message</button>
-        <p class="form-note">This form is delivered by Formspree. You can also email me directly.</p>
+        <button type="submit" class="btn btn-primary">{{ ui.form_send }}</button>
+        <p class="form-note">{{ ui.form_note }}</p>
       </form>
     </div>
   </div>

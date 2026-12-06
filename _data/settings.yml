@@ -10,11 +10,61 @@ email: tangjiaxuan_zjg@outlook.com
 phone: +86 13921956726
 address: Shanghai, China
 languages: Chinese · English · Japanese (basic)
+education_short: Imperial College London
+home_url: "/"
 
 menu:
   - { name: About, link: "/about/" }
   - { name: Blog, link: "/blog/" }
   - { name: Contact, link: "/contact/" }
+
+#-------------------------------
+# Interface strings
+
+ui:
+  lang_switch_other: 中文
+  home_aria: Home
+  hero_about: About me
+  hero_blog: Read the blog
+  hero_cv_en: CV · EN
+  hero_cv_zh: CV · 中文
+  focus: Focus
+  about_label: About
+  about_heading: What I work on
+  about_more: More about me
+  fact_role: Role
+  fact_location: Location
+  fact_languages: Languages
+  fact_education: Education
+  fact_email: Email
+  get_in_touch: Get in touch
+  writing_label: Writing
+  writing_title: Recent posts
+  all_posts: All posts
+  cta_title: "Let's talk"
+  cta_button: Get in touch
+  footer_email: Email
+  footer_built: Built with Jekyll · Hosted on GitHub Pages
+  career: Career
+  study: Study
+  projects: Projects
+  about_page_label: About
+  send_email: Send an email
+  contact_email: Email
+  contact_phone: Phone / WeChat
+  contact_location: Location
+  form_name: Name
+  form_email: Email
+  form_message: Message
+  form_send: Send message
+  form_note: This form is delivered by Formspree. You can also email me directly.
+  blog_title: Blog
+  blog_label: Writing
+  blog_desc: Notes on numerical methods, simulation, algorithms, and computer graphics.
+  no_posts: No posts yet.
+  keep_reading: Keep reading
+  back_to_posts: ← All posts
+  date_format: "%b %-d, %Y"
 
 #-------------------------------
 # Analytics / comments (disabled)

@@ -1,22 +1,38 @@
-{% assign settings = site.data.settings %}
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ settings.author }} — home">
+    <a class="brand" href="{{ s.home_url | relative_url }}" aria-label="{{ s.author }} — {{ ui.home_aria }}">
       <span class="brand-mark" aria-hidden="true">JT</span>
-      <span>{{ settings.author }}</span>
+      <span>{{ s.author }}</span>
     </a>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
-      <span></span>
-      <span></span>
-    </button>
+    <div class="header-nav">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        {% for link in s.menu %}
+          {% assign is_active = false %}
+          {% if page.url == link.link %}{% assign is_active = true %}{% endif %}
+          <a href="{{ link.link | relative_url }}"{% if is_active %} class="is-active" aria-current="page"{% endif %}>{{ link.name }}</a>
+        {% endfor %}
+      </nav>
 
-    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      {% for link in settings.menu %}
-        {% assign is_active = false %}
-        {% if page.url == link.link %}{% assign is_active = true %}{% endif %}
-        <a href="{{ link.link | relative_url }}"{% if is_active %} class="is-active" aria-current="page"{% endif %}>{{ link.name }}</a>
-      {% endfor %}
-    </nav>
+      <div class="lang-switch" aria-label="Language">
+        {% if page.lang == "zh" %}
+          <a href="{{ page.alt_url | default: '/' | relative_url }}" hreflang="en" lang="en">EN</a>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="is-active" aria-current="true">中文</span>
+        {% else %}
+          <span class="is-active" aria-current="true">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a href="{{ page.alt_url | default: '/zh/' | relative_url }}" hreflang="zh" lang="zh">中文</a>
+        {% endif %}
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 </header>

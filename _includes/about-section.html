@@ -1,30 +1,32 @@
-{% assign settings = site.data.settings %}
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
 <section class="section">
   <div class="container split">
     <div>
-      <p class="section-label">About</p>
-      <h2 class="section-title">What I work on</h2>
-      <p>{{ settings.blurb }}</p>
-      <a class="link-arrow" href="{{ settings.blurb-btn-link | relative_url }}">More about me <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="section-label">{{ ui.about_label }}</p>
+      <h2 class="section-title">{{ ui.about_heading }}</h2>
+      <p>{{ s.blurb }}</p>
+      <a class="link-arrow" href="{{ s.blurb-btn-link | relative_url }}">{{ ui.about_more }} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
 
     <div>
       <dl class="facts">
         <div class="fact">
-          <dt>Role</dt>
-          <dd>{{ settings.tagline }}</dd>
+          <dt>{{ ui.fact_role }}</dt>
+          <dd>{{ s.tagline }}</dd>
         </div>
         <div class="fact">
-          <dt>Location</dt>
-          <dd>{{ settings.address }}</dd>
+          <dt>{{ ui.fact_location }}</dt>
+          <dd>{{ s.address }}</dd>
         </div>
         <div class="fact">
-          <dt>Education</dt>
-          <dd>Imperial College London</dd>
+          <dt>{{ ui.fact_education }}</dt>
+          <dd>{{ s.education_short }}</dd>
         </div>
         <div class="fact">
-          <dt>Email</dt>
-          <dd><a href="mailto:{{ settings.email }}">Get in touch</a></dd>
+          <dt>{{ ui.fact_email }}</dt>
+          <dd><a href="mailto:{{ s.email }}">{{ ui.get_in_touch }}</a></dd>
         </div>
       </dl>
     </div>

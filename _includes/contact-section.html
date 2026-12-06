@@ -1,12 +1,15 @@
-{% assign settings = site.data.settings %}
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
+{% if page.lang == "zh" %}{% assign contact_url = "/zh/contact/" %}{% else %}{% assign contact_url = "/contact/" %}{% endif %}
 <section class="section-tight">
   <div class="container">
     <div class="cta">
       <div>
-        <h2>Let's talk</h2>
-        <p>{{ settings.contact-note | default: "Email is the quickest way to reach me." }}</p>
+        <h2>{{ ui.cta_title }}</h2>
+        <p>{{ s.contact-note }}</p>
       </div>
-      <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="{{ contact_url | relative_url }}">{{ ui.cta_button }} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

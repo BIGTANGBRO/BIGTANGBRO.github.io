@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Divide and Conquer: Binary Search and Sorting"
+title_zh: "分治算法：二分搜索与排序"
 date: 2020-03-01 15:05:55 +0700
 author: Jiaxuan Tang
 tags:

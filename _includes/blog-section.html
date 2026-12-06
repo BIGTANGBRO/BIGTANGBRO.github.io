@@ -1,21 +1,29 @@
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
+{% if page.lang == "zh" %}{% assign blog_url = "/zh/blog/" %}{% else %}{% assign blog_url = "/blog/" %}{% endif %}
 {% if site.posts.size > 0 %}
 <section class="section">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="section-label">Writing</p>
-        <h2 class="section-title">Recent posts</h2>
+        <p class="section-label">{{ ui.writing_label }}</p>
+        <h2 class="section-title">{{ ui.writing_title }}</h2>
       </div>
-      <a class="section-link" href="{{ '/blog/' | relative_url }}">All posts →</a>
+      <a class="section-link" href="{{ blog_url | relative_url }}">{{ ui.all_posts }} →</a>
     </div>
 
     <div class="post-list">
       {% for post in site.posts limit: 3 %}
+        {% assign post_title = post.title %}
+        {% if page.lang == "zh" and post.title_zh %}{% assign post_title = post.title_zh %}{% endif %}
+        {% assign post_excerpt = post.excerpt %}
+        {% if page.lang == "zh" %}{% assign post_excerpt = post.description | default: post.excerpt %}{% endif %}
       <a class="post-row" href="{{ post.url | relative_url }}">
-        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: ui.date_format }}</time>
         <div>
-          <h3 class="post-row-title">{{ post.title }}</h3>
-          <p class="post-row-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 140 }}</p>
+          <h3 class="post-row-title">{{ post_title }}</h3>
+          <p class="post-row-excerpt">{{ post_excerpt | strip_html | normalize_whitespace | truncate: 140 }}</p>
         </div>
         <span class="post-row-arrow" aria-hidden="true">→</span>
       </a>

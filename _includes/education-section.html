@@ -1,11 +1,14 @@
-{% assign items = site.data.settings.education %}
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
+{% assign items = s.education %}
 {% if items %}
 <section class="section">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="section-label">Study</p>
-        <h2 class="section-title">{{ site.data.settings.education-title | default: "Education" }}</h2>
+        <p class="section-label">{{ ui.study }}</p>
+        <h2 class="section-title">{{ s.education-title | default: "Education" }}</h2>
       </div>
     </div>
 
@@ -16,6 +19,7 @@
         <div>
           <p class="timeline-title">{{ item.name }}</p>
           <p class="timeline-org">{{ item.organization }}</p>
+          {% if item.summary %}<p class="timeline-summary">{{ item.summary }}</p>{% endif %}
         </div>
       </div>
       {% endfor %}

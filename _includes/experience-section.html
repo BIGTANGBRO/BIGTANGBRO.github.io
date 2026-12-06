@@ -1,11 +1,14 @@
-{% assign items = site.data.settings.experience %}
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
+{% assign items = s.experience %}
 {% if items %}
 <section class="section">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="section-label">Career</p>
-        <h2 class="section-title">{{ site.data.settings.experience-title | default: "Experience" }}</h2>
+        <p class="section-label">{{ ui.career }}</p>
+        <h2 class="section-title">{{ s.experience-title | default: "Experience" }}</h2>
       </div>
     </div>
 

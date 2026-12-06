@@ -1,21 +1,23 @@
-{% assign settings = site.data.settings %}
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
 <footer class="site-footer">
   <div class="container">
     <div class="footer-inner">
       <div>
-        <p class="footer-name">{{ settings.author }}</p>
-        <p class="footer-role">{{ settings.tagline }} · {{ settings.address }}</p>
+        <p class="footer-name">{{ s.author }}</p>
+        <p class="footer-role">{{ s.tagline }} · {{ s.address }}</p>
       </div>
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="mailto:{{ settings.email }}">Email</a>
-        {% for link in settings.menu %}
+        <a href="mailto:{{ s.email }}">{{ ui.footer_email }}</a>
+        {% for link in s.menu %}
           <a href="{{ link.link | relative_url }}">{{ link.name }}</a>
         {% endfor %}
       </nav>
     </div>
     <div class="footer-bottom">
-      <span>&copy; {{ site.time | date: "%Y" }} {{ settings.author }}</span>
-      <span>Built with Jekyll · Hosted on GitHub Pages</span>
+      <span>&copy; {{ site.time | date: "%Y" }} {{ s.author }}</span>
+      <span>{{ ui.footer_built }}</span>
     </div>
   </div>
 </footer>

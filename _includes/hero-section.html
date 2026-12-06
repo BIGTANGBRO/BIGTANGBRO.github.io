@@ -1,5 +1,8 @@
-{% assign settings = site.data.settings %}
-{% assign hero = settings.hero %}
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
+{% assign hero = s.hero %}
+{% if page.lang == "zh" %}{% assign blog_url = "/zh/blog/" %}{% else %}{% assign blog_url = "/blog/" %}{% endif %}
 <section class="hero">
   <div class="container">
     <div class="hero-inner">
@@ -9,15 +12,16 @@
         <p class="hero-lead">{{ hero.lead }}</p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="{{ settings.blurb-btn-link | relative_url }}">About me <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="{{ settings.cv[0].link | relative_url }}" download>Download CV <span class="arrow" aria-hidden="true">↓</span></a>
-          <a class="link-arrow" href="{{ '/blog/' | relative_url }}">Read the blog <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="{{ s.blurb-btn-link | relative_url }}">{{ ui.hero_about }} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="{{ s.cv[0].link | relative_url }}" download>{{ ui.hero_cv_en }} <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="{{ s.cv[1].link | relative_url }}" download>{{ ui.hero_cv_zh }} <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="link-arrow" href="{{ blog_url | relative_url }}">{{ ui.hero_blog }} <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
 
       {% if hero.focus %}
       <aside class="hero-aside">
-        <p class="section-label">Focus</p>
+        <p class="section-label">{{ ui.focus }}</p>
         <ul class="focus-list">
           {% for item in hero.focus %}
           <li>

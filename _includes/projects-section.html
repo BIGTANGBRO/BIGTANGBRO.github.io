@@ -1,11 +1,14 @@
-{% assign items = site.data.settings.projects %}
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
+{% assign items = s.projects %}
 {% if items %}
 <section class="section">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="section-label">Projects</p>
-        <h2 class="section-title">{{ site.data.settings.projects-title | default: "Selected Projects" }}</h2>
+        <p class="section-label">{{ ui.projects }}</p>
+        <h2 class="section-title">{{ s.projects-title | default: "Selected Projects" }}</h2>
       </div>
     </div>
 

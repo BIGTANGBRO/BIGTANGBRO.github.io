@@ -2,13 +2,15 @@
 layout: default
 ---
 
-{% assign settings = site.data.settings %}
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
 
 <header class="page-head">
   <div class="container">
-    <p class="section-label">About</p>
+    <p class="section-label">{{ ui.about_page_label }}</p>
     <h1>{{ page.title }}</h1>
-    <p>{{ settings.tagline }} · {{ settings.address }}</p>
+    <p>{{ s.tagline }} · {{ s.address }}</p>
   </div>
 </header>
 
@@ -26,27 +28,27 @@ layout: default
 
       <dl class="facts">
         <div class="fact">
-          <dt>Role</dt>
-          <dd>{{ settings.tagline }}</dd>
+          <dt>{{ ui.fact_role }}</dt>
+          <dd>{{ s.tagline }}</dd>
         </div>
         <div class="fact">
-          <dt>Location</dt>
-          <dd>{{ settings.address }}</dd>
+          <dt>{{ ui.fact_location }}</dt>
+          <dd>{{ s.address }}</dd>
         </div>
         <div class="fact">
-          <dt>Languages</dt>
-          <dd>{{ settings.languages }}</dd>
+          <dt>{{ ui.fact_languages }}</dt>
+          <dd>{{ s.languages }}</dd>
         </div>
         <div class="fact">
-          <dt>Email</dt>
-          <dd><a href="mailto:{{ settings.email }}">Send an email</a></dd>
+          <dt>{{ ui.fact_email }}</dt>
+          <dd><a href="mailto:{{ s.email }}">{{ ui.send_email }}</a></dd>
         </div>
       </dl>
 
-      {% if settings.cv %}
+      {% if s.cv %}
       <div class="cv-links">
-        {% for cv in settings.cv %}
-        <a class="btn btn-ghost" href="{{ cv.link | relative_url }}" target="_blank" rel="noopener">{{ cv.title }}</a>
+        {% for cv in s.cv %}
+        <a class="btn btn-ghost" href="{{ cv.link | relative_url }}" download>{{ cv.title }}</a>
         {% endfor %}
       </div>
       {% endif %}

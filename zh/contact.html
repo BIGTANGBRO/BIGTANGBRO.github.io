@@ -1,0 +1,59 @@
+---
+layout: page
+lang: zh
+title: 联系
+label: 联系方式
+permalink: /zh/contact/
+alt_url: /contact/
+---
+
+{% assign s = site.data.settings_zh %}
+{% assign ui = s.ui %}
+
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <dl class="contact-info">
+        <div class="contact-info-row">
+          <dt>{{ ui.contact_email }}</dt>
+          <dd><a href="mailto:{{ s.email }}">{{ s.email }}</a></dd>
+        </div>
+        <div class="contact-info-row">
+          <dt>{{ ui.contact_phone }}</dt>
+          <dd>{{ s.phone }}</dd>
+        </div>
+        <div class="contact-info-row">
+          <dt>{{ ui.contact_location }}</dt>
+          <dd>{{ s.address }}</dd>
+        </div>
+      </dl>
+      <p class="form-note">{{ s.contact-note }}</p>
+    </div>
+
+    <div class="form-card">
+      <form action="https://formspree.io/f/xqkjwvvj" method="POST">
+        <input type="hidden" name="_subject" value="来自个人网站的消息">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display: none">
+
+        <div class="form-row">
+          <div class="field">
+            <label for="name">{{ ui.form_name }}</label>
+            <input class="input" type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">{{ ui.form_email }}</label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">{{ ui.form_message }}</label>
+          <textarea class="textarea" id="message" name="message" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">{{ ui.form_send }}</button>
+        <p class="form-note">{{ ui.form_note }}</p>
+      </form>
+    </div>
+  </div>
+</section>

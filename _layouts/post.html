@@ -2,12 +2,20 @@
 layout: default
 ---
 
+{% assign s = site.data.settings %}
+{% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+{% assign ui = s.ui %}
+{% if page.lang == "zh" %}{% assign blog_url = "/zh/blog/" %}{% else %}{% assign blog_url = "/blog/" %}{% endif %}
+
 <article class="post">
   <header class="post-head">
     <div class="container-narrow">
       <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.title_zh %}
+      <p class="post-subtitle">{{ page.title_zh }}</p>
+      {% endif %}
       <div class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: ui.date_format }}</time>
         {% if page.tags.size > 0 %}
         <span class="post-timing">{{ page.tags | join: " · " }}</span>
         {% endif %}
@@ -29,7 +37,7 @@ layout: default
 
   <div class="container-narrow">
     <div class="post-foot">
-      <a class="back-link" href="{{ '/blog/' | relative_url }}">← All posts</a>
+      <a class="back-link" href="{{ blog_url | relative_url }}">{{ ui.back_to_posts }}</a>
     </div>
   </div>
 </article>
@@ -38,14 +46,17 @@ layout: default
 {% if related.size > 0 %}
 <section class="section">
   <div class="container-narrow">
-    <p class="section-label">Keep reading</p>
+    <p class="section-label">{{ ui.keep_reading }}</p>
     <div class="post-list">
       {% for post in related limit: 3 %}
+        {% assign post_title = post.title %}
+        {% if page.lang == "zh" and post.title_zh %}{% assign post_title = post.title_zh %}{% endif %}
+        {% assign post_excerpt = post.description | default: post.excerpt %}
       <a class="post-row" href="{{ post.url | relative_url }}">
-        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: ui.date_format }}</time>
         <div>
-          <h3 class="post-row-title">{{ post.title }}</h3>
-          <p class="post-row-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 120 }}</p>
+          <h3 class="post-row-title">{{ post_title }}</h3>
+          <p class="post-row-excerpt">{{ post_excerpt | strip_html | normalize_whitespace | truncate: 120 }}</p>
         </div>
         <span class="post-row-arrow" aria-hidden="true">→</span>
       </a>

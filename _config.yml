@@ -17,6 +17,12 @@ defaults:
       path: "_pages"
     values:
       permalink: /:basename/
+      lang: "en"
+  - scope:
+      path: "_posts"
+    values:
+      lang: "en"
+      alt_url: "/zh/blog/"
 
 include:
   - _pages

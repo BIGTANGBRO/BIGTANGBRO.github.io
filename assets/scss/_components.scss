@@ -379,6 +379,13 @@
   font-size: clamp(2rem, 4vw, 2.8rem);
 }
 
+.post-subtitle {
+  margin: -6px 0 18px;
+  color: $muted;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
 .post-meta {
   display: flex;
   flex-wrap: wrap;

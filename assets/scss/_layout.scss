@@ -49,6 +49,12 @@
   min-height: 66px;
 }
 
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -113,6 +119,32 @@
     &.is-active {
       color: $ink;
     }
+  }
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+
+  a,
+  span {
+    color: $muted;
+  }
+
+  a:hover {
+    color: $ink;
+  }
+
+  .is-active {
+    color: $ink;
+  }
+
+  .lang-sep {
+    color: $line-strong;
   }
 }
 
@@ -393,6 +425,10 @@
 }
 
 @media (max-width: 760px) {
+  .header-nav {
+    gap: 14px;
+  }
+
   .nav-toggle {
     display: inline-block;
   }

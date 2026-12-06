@@ -1,13 +1,15 @@
 <head>
   <meta charset="utf-8">
 
-  {% assign settings = site.data.settings %}
+  {% assign s = site.data.settings %}
+  {% if page.lang == "zh" %}{% assign s = site.data.settings_zh %}{% endif %}
+
   {% if page.title %}
-    {% assign meta_title = page.title | append: " | " | append: settings.author %}
+    {% assign meta_title = page.title | append: " | " | append: s.author %}
   {% else %}
-    {% assign meta_title = settings.author | append: " — " | append: settings.tagline %}
+    {% assign meta_title = s.author | append: " — " | append: s.tagline %}
   {% endif %}
-  {% assign meta_description = page.description | default: page.excerpt | default: settings.description %}
+  {% assign meta_description = page.description | default: page.excerpt | default: s.description %}
   {% assign meta_description = meta_description | strip_html | strip_newlines | truncate: 160 %}
 
   <title>{{ meta_title }}</title>
@@ -15,15 +17,19 @@
   <!-- mobile responsive meta -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ meta_description }}">
-  <meta name="author" content="{{ settings.author }}">
+  <meta name="author" content="{{ s.author }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if page.alt_url %}
+  <link rel="alternate" hreflang="{% if page.lang == 'zh' %}en{% else %}zh{% endif %}" href="{{ page.alt_url | absolute_url }}">
+  {% endif %}
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="{{ settings.author }}">
+  <meta property="og:site_name" content="{{ s.author }}">
   <meta property="og:title" content="{{ meta_title }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:locale" content="{% if page.lang == 'zh' %}zh_CN{% else %}en_US{% endif %}">
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ meta_title }}">
@@ -47,17 +53,17 @@
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "name": {{ settings.author | jsonify }},
+      "name": {{ s.author | jsonify }},
       "url": {{ '/' | absolute_url | jsonify }},
-      "jobTitle": {{ settings.tagline | jsonify }},
-      "email": {{ settings.email | jsonify }},
-      "address": {{ settings.address | jsonify }},
+      "jobTitle": {{ s.tagline | jsonify }},
+      "email": {{ s.email | jsonify }},
+      "address": {{ s.address | jsonify }},
       "alumniOf": "Imperial College London"
     }
   </script>
 
   <!-- google analytics -->
-  {% if settings.google-analytics %}
+  {% if s.google-analytics %}
     {% include google-analytics.html %}
   {% endif %}
 

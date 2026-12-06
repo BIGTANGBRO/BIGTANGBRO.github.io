@@ -1,0 +1,33 @@
+---
+layout: page
+lang: zh
+title: 博客
+label: 写作
+description: 关于数值方法、仿真、算法与计算机图形学的笔记。
+permalink: /zh/blog/
+alt_url: /blog/
+---
+
+<section class="section">
+  <div class="container">
+    {% if site.posts.size > 0 %}
+    <div class="post-list">
+      {% for post in site.posts %}
+        {% assign post_title = post.title %}
+        {% if post.title_zh %}{% assign post_title = post.title_zh %}{% endif %}
+        {% assign post_excerpt = post.description | default: post.excerpt %}
+      <a class="post-row" href="{{ post.url | relative_url }}">
+        <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <div>
+          <h2 class="post-row-title">{{ post_title }}</h2>
+          <p class="post-row-excerpt">{{ post_excerpt | strip_html | normalize_whitespace | truncate: 160 }}</p>
+        </div>
+        <span class="post-row-arrow" aria-hidden="true">→</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>暂无文章。</p>
+    {% endif %}
+  </div>
+</section>
