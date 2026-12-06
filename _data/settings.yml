@@ -80,12 +80,12 @@ education-title: Education
 education:
   - {
       name: Master in Aeronautical Engineering,
-      date: "2018 — 2022",
+      date: "Class of 2022",
       organization: Imperial College London,
     }
   - {
       name: Undergraduate in Aeronautical Engineering,
-      date: "2018 — 2021",
+      date: "Class of 2021",
       organization: Imperial College London,
     }
 
