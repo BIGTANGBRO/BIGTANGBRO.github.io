@@ -2,25 +2,32 @@
 {% assign hero = settings.hero %}
 <section class="hero">
   <div class="container">
-    <p class="eyebrow">{{ hero.eyebrow }}</p>
-    <h1 class="hero-title">{{ hero.title }}</h1>
-    <p class="hero-lead">{{ hero.lead }}</p>
+    <div class="hero-inner">
+      <div class="hero-main">
+        <p class="eyebrow">{{ hero.eyebrow }}</p>
+        <h1 class="hero-title">{{ hero.title }}</h1>
+        <p class="hero-lead">{{ hero.lead }}</p>
 
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ settings.blurb-btn-link | relative_url }}">About me <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="link-arrow" href="{{ '/blog/' | relative_url }}">Read the blog <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ settings.blurb-btn-link | relative_url }}">About me <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-arrow" href="{{ '/blog/' | relative_url }}">Read the blog <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      {% if hero.focus %}
+      <aside class="hero-aside">
+        <p class="section-label">Focus</p>
+        <ul class="focus-list">
+          {% for item in hero.focus %}
+          <li>
+            <span class="focus-index">0{{ forloop.index }}</span>
+            <span class="focus-name">{{ item.name }}</span>
+            <span class="focus-note">{{ item.note }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </aside>
+      {% endif %}
     </div>
-
-    {% if hero.focus %}
-    <ul class="focus-list">
-      {% for item in hero.focus %}
-      <li>
-        <span class="focus-index">0{{ forloop.index }}</span>
-        <span class="focus-name">{{ item.name }}</span>
-        <span class="focus-note">{{ item.note }}</span>
-      </li>
-      {% endfor %}
-    </ul>
-    {% endif %}
   </div>
 </section>

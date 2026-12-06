@@ -34,6 +34,10 @@ layout: default
           <dd>{{ settings.address }}</dd>
         </div>
         <div class="fact">
+          <dt>Languages</dt>
+          <dd>{{ settings.languages }}</dd>
+        </div>
+        <div class="fact">
           <dt>Email</dt>
           <dd><a href="mailto:{{ settings.email }}">Send an email</a></dd>
         </div>
@@ -53,3 +57,5 @@ layout: default
 {% include experience-section.html %}
 
 {% include education-section.html %}
+
+{% include projects-section.html %}

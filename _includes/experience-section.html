@@ -16,6 +16,7 @@
         <div>
           <p class="timeline-title">{{ item.name }}</p>
           <p class="timeline-org">{{ item.organization }}</p>
+          {% if item.summary %}<p class="timeline-summary">{{ item.summary }}</p>{% endif %}
         </div>
       </div>
       {% endfor %}

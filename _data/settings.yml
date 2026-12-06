@@ -4,11 +4,12 @@
 
 title: Jiaxuan Tang
 author: Jiaxuan Tang
-tagline: Simulation & Algorithms Engineer
-description: Jiaxuan Tang — simulation and algorithms engineer working on computational fluid dynamics, finite element analysis, and physics-based computer graphics.
+tagline: Senior AI Simulation Engineer
+description: Jiaxuan Tang — Senior AI Simulation Engineer working on simulation platforms, CFD/FEA solvers, geometry algorithms, and AI for engineering.
 email: tangjiaxuan_zjg@outlook.com
 phone: +86 13921956726
-address: Shanghai, China
+address: Suzhou, China
+languages: Chinese · English · Japanese (basic)
 
 menu:
   - { name: About, link: "/about/" }
@@ -25,18 +26,18 @@ disqus-identifier:
 # Home hero
 
 hero:
-  eyebrow: "Jiaxuan Tang · Shanghai, China"
-  title: Simulation and algorithms engineer.
-  lead: I work on computational fluid dynamics, finite element analysis, and physics-based computer graphics — turning physical behaviour into software that is easier to reason about.
+  eyebrow: "Jiaxuan Tang · Suzhou, China"
+  title: Simulation, algorithms, and AI.
+  lead: I build simulation platforms, solvers, and geometry algorithms — and use AI to make engineering workflows faster. Currently a Senior AI Simulation Engineer at AAC Technologies.
   focus:
-    - { name: Computational fluid dynamics, note: Solvers and numerical methods }
-    - { name: Finite element analysis, note: Structural simulation }
-    - { name: Physics-based graphics, note: Simulation and computational geometry }
+    - { name: Simulation & solvers, note: "CFD, FEA, LBM, GPU" }
+    - { name: Geometry & meshing, note: "Voxel meshing, surface reconstruction" }
+    - { name: AI for engineering, note: "Surrogates, Bayesian optimization, LLM agents" }
 
 #-------------------------------
 # About
 
-blurb: I am a simulation algorithms engineer based in Shanghai. I studied aeronautical engineering at Imperial College London, and my interests span computer-aided engineering, CFD, finite element analysis, and the simulation of physical systems in computer graphics.
+blurb: I am a Senior AI Simulation Engineer at AAC Technologies, previously at Huawei. My work spans simulation platforms, CFD and FEA solvers, geometry and mesh algorithms, and AI surrogates for engineering — from GPU optical solvers and folding simulations to LLM-driven CAD automation.
 blurb-btn-link: "/about/"
 blurb-btn-name: "More about me"
 
@@ -49,7 +50,7 @@ blurb-btn-name: "More about me"
 # CV downloads (about page)
 
 cv:
-  - { title: "CV (English)", link: "assets/CVs/CV_EN_2.pdf" }
+  - { title: "CV (English)", link: "assets/CVs/CV_EN.pdf" }
   - { title: "CV (中文)", link: "assets/CVs/CV_CN.pdf" }
 
 #-------------------------------
@@ -57,37 +58,53 @@ cv:
 
 experience-title: Experience
 experience:
-  - {
-      name: Simulation Algorithms Engineer,
-      date: "Sep 2022 — Present",
-      organization: Huawei,
-    }
-  - {
-      name: Geometry Algorithms Intern,
-      date: "Jun 2021 — Sep 2021",
-      organization: Coohom,
-    }
-  - {
-      name: Mechatronics Intern,
-      date: "Jun 2020 — Sep 2020",
-      organization: Bosch,
-    }
+  - name: Senior AI Simulation Engineer
+    date: "Nov 2026 — Present"
+    organization: AAC Technologies · Shanghai
+    summary: >-
+      Leading a cross-product simulation automation platform that couples computation, optimization and post-processing. Building Inventor automation with MCP and reusable skills, cutting assembly-modelling effort by more than 80%.
+
+  - name: Senior Simulation Engineer
+    date: "Sep 2022 — Oct 2026"
+    organization: Huawei Technologies · Shanghai
+    summary: >-
+      Led the terminal simulation optimization platform and the AI+CAE build-out, including a GPU optical solver, folding simulation, Bayesian optimization, and a graph-based bending surrogate with under 4% error.
+
+  - name: Geometry Algorithms Summer Intern
+    date: "Jun 2021 — Sep 2021"
+    organization: Coohom · Shanghai
+    summary: >-
+      Built an FEM static solver and post-processing pipeline that matched Abaqus, and optimized the PhysX geometry kernel and sparse matrix operations for larger 3D topology optimization.
+
+  - name: Mechatronics Engineering Intern
+    date: "Jun 2020 — Sep 2020"
+    organization: Beckman Coulter · Suzhou
+    summary: >-
+      Designed 2D/3D packaging models for medical-device wear parts and automated PCB reliability testing with PLC validation, catching hardware issues before installation.
 
 #-------------------------------
 # Education
 
 education-title: Education
 education:
-  - {
-      name: Master in Aeronautical Engineering,
-      date: "Class of 2022",
-      organization: Imperial College London,
-    }
-  - {
-      name: Undergraduate in Aeronautical Engineering,
-      date: "Class of 2021",
-      organization: Imperial College London,
-    }
+  - name: MEng Aeronautical Engineering
+    date: "2018 — 2022"
+    organization: Imperial College London · GPA 3.79 · IELTS 7.0
+
+#-------------------------------
+# Selected projects
+
+projects-title: Selected Projects
+projects:
+  - name: Higher-Order Surface Reconstruction
+    date: "Oct 2021 — Jun 2022"
+    summary: >-
+      MEng project supervised by Prof. Joaquim Peiró. Implemented Loop and Modified Butterfly subdivision in Java to reconstruct high-precision simulation geometry, with a Hausdorff-based quality metric covering irregularity and curvature.
+
+  - name: CFD Solver Development
+    date: "Dec 2020 — Jan 2021"
+    summary: >-
+      Solved the Helmholtz equation in MATLAB with conjugate-gradient and Thomas solvers, built an implicit backward-Euler diffusion solver with Dirichlet/Neumann boundaries, and reproduced 1D shock-tube results via flux splitting.
 
 #-------------------------------
 # Contact

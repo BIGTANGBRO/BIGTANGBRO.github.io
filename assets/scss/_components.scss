@@ -204,6 +204,14 @@
     color: $muted;
     font-size: 14px;
   }
+
+  .timeline-summary {
+    max-width: 72ch;
+    margin: 6px 0 0;
+    color: $muted;
+    font-size: 14px;
+    line-height: 1.6;
+  }
 }
 
 /* About aside
