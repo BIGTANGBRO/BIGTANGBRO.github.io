@@ -1,114 +1,95 @@
 ---
 layout: post
-title:  Methods for numerical integration with code
-date:   2020-02-09 15:05:55 +0700
-image:  /assets/images/blog/post-5.jpg
+title: "Numerical Integration: Midpoint, Trapezium and Simpson Rules"
+date: 2020-02-09 15:05:55 +0700
 author: Jiaxuan Tang
-tags:   Matlab, Numerical Methods
+tags:
+  - Matlab
+  - Numerical Methods
+description: 用中点法、梯形法与 Simpson 法计算 sin(x)、|sin(x)| 和 sin²(x) 在 [0, 3π] 上的积分，并比较它们的精度。
 ---
 
-**此篇博客为Imperial College大二数值分析课程的作业1 代码会附上**
+**Notes from the Numerical Analysis coursework at Imperial College London.** 这篇笔记用 Matlab 比较三种数值积分方法。
 
-# 积分方法介绍
+## 三种方法
 
-#### 简述积分方法以及代码
+| 方法 | 近似公式 | 误差阶 |
+| --- | --- | --- |
+| 中点法 Midpoint | `h * Σ f(x_i + h/2)` | `O(h²)` |
+| 梯形法 Trapezium | `h/2 * [f(a) + 2Σf(x_i) + f(b)]` | `O(h²)` |
+| Simpson 法 | `h/3 * [f₀ + 4f₁ + 2f₂ + ... + 4f_{n-1} + fₙ]` | `O(h⁴)` |
 
+其中 `h = (b - a) / n`。Simpson 法要求 `n` 为偶数，因为它每次把两个相邻区间合在一起，用二次函数近似被积函数。
 
-- **Mid-point rule**
+## 试验设置
 
+在区间 `[0, 3π]` 上分别对 `sin(x)`、`|sin(x)|` 和 `sin²(x)` 积分，取 `n = 25, 50, 100, 200`，比较三种方法的结果。
 
-- **Trapezium Rule**
- 
+## Matlab 实现
 
-- **Simpson rule**
+```matlab
+clear; clc;
 
-#### 代码
+a = 0;
+b = 3*pi;
+nList = [25, 50, 100, 200];
 
-以sinx,|sinx| 和 sin(x)^2 爲例，計算n為[25,50,100,200]的四種情況。
-Simpson Rule 為其中最精確的方法。
+% 每一列依次对应 sin(x)、|sin(x)|、sin²(x)
+IntMid  = zeros(numel(nList), 3);
+IntTrap = zeros(numel(nList), 3);
+IntSimp = zeros(numel(nList), 3);
 
- ```matlab
+for k = 1:numel(nList)
+    n = nList(k);
+    h = (b - a) / n;
 
-clear
-clc
-
-%change n in each iteration
-n=[25,50,100,200];
-
-%initialize the integral
-IntSinMid = zeros(4,1);
-IntAbsSinMid = zeros(4,1);
-IntSin2Mid = zeros(4,1);
-
-IntAbsSinTrapz = zeros(4,1);
-IntSinTrapz = zeros(4,1);
-IntSin2Trapz = zeros(4,1);
-
-IntSinSim = zeros(4,1);
-IntAbsSinSim = zeros(4,1);
-IntSin2Sim = zeros(4,1);
-
-
-%mid-point rule;
-for num = 1:4
-    h1(num) = 3*pi/n(num);
-
-    for i = 0:n(num)-1
-        xmi(num) = 0 + h1(num)*((2*i + 1)/2);
-    
-        IntSinMid(num) = IntSinMid(num) + h1(num)*sin(xmi(num));
-        IntAbsSinMid(num) = IntAbsSinMid(num) + h1(num)*abs(sin(xmi(num)));
-        IntSin2Mid(num) = IntSin2Mid(num) + h1(num)*sin(xmi(num))^2;
-    
+    % 中点法
+    for i = 0:n-1
+        xm = a + h*(i + 0.5);
+        IntMid(k,1) = IntMid(k,1) + h*sin(xm);
+        IntMid(k,2) = IntMid(k,2) + h*abs(sin(xm));
+        IntMid(k,3) = IntMid(k,3) + h*sin(xm)^2;
     end
 
-    %Trapezium rule
-    xi=zeros(4,1);
-
-    for i = 1:n(num)
-        xi(num, i+1) = 0 + i*h1(num);
+    % 梯形法
+    x = a + (0:n)*h;
+    for i = 1:n
+        IntTrap(k,1) = IntTrap(k,1) + h*(sin(x(i)) + sin(x(i+1)))/2;
+        IntTrap(k,2) = IntTrap(k,2) + h*(abs(sin(x(i))) + abs(sin(x(i+1))))/2;
+        IntTrap(k,3) = IntTrap(k,3) + h*(sin(x(i))^2 + sin(x(i+1))^2)/2;
     end
 
-    for i = 1:n(num)
-        IntSinTrapz(num) = IntSinTrapz(num) + h1(num)*((sin(xi(num,i)) + sin(xi(num,i+1)))/2);
-        IntAbsSinTrapz(num) = IntAbsSinTrapz(num) + h1(num)*((abs(sin(xi(num,i))) + abs(sin(xi(num,i+1))))/2);
-        IntSin2Trapz(num) = IntSin2Trapz(num) + h1(num)*((sin(xi(num,i))^2 + sin(xi(num,i+1))^2)/2);
-    end
-
-    %simpson rule
-    for i = 0:n(num)
-        if mod(i,2) == 0
-            if (i==0) || (i==n(num))
-                IntSinSim(num) = IntSinSim(num) + sin(xi(num,i+1));
-                IntAbsSinSim(num) = IntAbsSinSim(num) + abs(sin(xi(num,i+1)));
-                IntSin2Sim(num) = IntSin2Sim(num) + sin(xi(num,i+1))^2;
-            else
-                IntSinSim(num) = IntSinSim(num) + 2*sin(xi(num,i+1));
-                IntAbsSinSim(num) = IntAbsSinSim(num) + 2*abs(sin(xi(num,i+1)));
-                IntSin2Sim(num) = IntSin2Sim(num) + 2*sin(xi(num,i+1))^2;
-            end
-    
+    % Simpson 法：i 为偶数时权重为 2，奇数时为 4，两端为 1
+    for i = 0:n
+        if i == 0 || i == n
+            w = 1;
+        elseif mod(i,2) == 0
+            w = 2;
         else
-            IntSinSim(num) = IntSinSim(num) + 4*sin(xi(num,i+1));
-            IntAbsSinSim(num) = IntAbsSinSim(num) + 4*abs(sin(xi(num,i+1)));
-            IntSin2Sim(num) = IntSin2Sim(num) + 4*sin(xi(num,i+1))^2;
+            w = 4;
         end
+        IntSimp(k,1) = IntSimp(k,1) + w*sin(x(i+1));
+        IntSimp(k,2) = IntSimp(k,2) + w*abs(sin(x(i+1)));
+        IntSimp(k,3) = IntSimp(k,3) + w*sin(x(i+1))^2;
     end
-    IntSinSim(num) = h1(num)/3*IntSinSim(num);
-    IntAbsSinSim(num) = h1(num)/3*IntAbsSinSim(num);
-    IntSin2Sim(num) = h1(num)/3*IntSin2Sim(num);
-
+    IntSimp(k,:) = h/3 * IntSimp(k,:);
 end
 
-enum = 4;%can be changed
-fun1 = @(x) sin(x);
-IntAnalyticalSin = integral(fun1,0,3*pi);
+% 解析解
+exact = [2, 6, 3*pi/2];
 
-fun2 = @(x) abs(sin(x));
-IntAnalyticalAbsSin = integral(fun2,0,3*pi);
-IntAnalyticalAbsSin = 6;
+% 绝对误差
+errMid  = abs(IntMid  - exact);
+errTrap = abs(IntTrap - exact);
+errSimp = abs(IntSimp - exact);
+```
 
-fun3 = @(x) sin(x).^2;
-IntAnalyticalSin2 = integral(fun3,0,3*pi);
+## 结果观察
 
- ```
+- 随着 `n` 增大，三种方法都收敛到解析解 `2`、`6` 和 `3π/2`。
+- Simpson 法的误差下降最快：误差阶为 `O(h⁴)`，而中点法和梯形法只有 `O(h²)`。在同样的 `n` 下，Simpson 通常已经非常接近解析解。
+- `|sin(x)|` 在 `π` 的整数倍处不可导，属于不够光滑的被积函数，高阶方法的优势会因此打折扣；这也是为什么它比 `sin(x)` 和 `sin²(x)` 更难积准。
+
+## 小结
+
+对光滑函数，优先使用 Simpson 法；如果实现简单、精度要求不高，中点法或梯形法也足够。实际工程中还要考虑函数采样成本，而不是只看误差阶。

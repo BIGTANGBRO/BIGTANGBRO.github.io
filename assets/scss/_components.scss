@@ -587,6 +587,18 @@
 }
 
 @media (max-width: 640px) {
+  .prose table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .prose th,
+  .prose td {
+    white-space: nowrap;
+  }
+
   .post-row {
     grid-template-columns: 1fr;
     gap: 6px;
