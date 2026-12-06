@@ -8,7 +8,7 @@ tagline: Senior AI Simulation Engineer
 description: Jiaxuan Tang — Senior AI Simulation Engineer working on simulation platforms, CFD/FEA solvers, geometry algorithms, and AI for engineering.
 email: tangjiaxuan_zjg@outlook.com
 phone: +86 13921956726
-address: Suzhou, China
+address: Shanghai, China
 languages: Chinese · English · Japanese (basic)
 
 menu:
@@ -26,7 +26,7 @@ disqus-identifier:
 # Home hero
 
 hero:
-  eyebrow: "Jiaxuan Tang · Suzhou, China"
+  eyebrow: "Jiaxuan Tang · Shanghai, China"
   title: Simulation, algorithms, and AI.
   lead: I build simulation platforms, solvers, and geometry algorithms — and use AI to make engineering workflows faster. Currently a Senior AI Simulation Engineer at AAC Technologies.
   focus:
